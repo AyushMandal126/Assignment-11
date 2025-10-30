@@ -1,0 +1,56 @@
+#include <iostream>
+using namespace std;
+
+struct student {
+  string  name;
+  int age;
+  char gender;
+  string branch;
+};
+
+int main() {
+    
+    student* students = new student[100];  
+    
+    students[0] = {"Alice", 20, 'F', "Computer Science"};
+    students[1] = {"Bob", 21, 'M', "Chemical Engineering"};
+    students[2] = {"Charlie", 22, 'M', "Electrical Engineering"};
+    students[3] = {"Diana", 19, 'F', "Civil Engineering"};
+    students[4] = {"Eva", 23, 'F', "Biotechnology"};
+    
+    cout<< "initial array size : 100"<<endl;
+    student* resized_students = new student[200];
+
+   
+    for (int i = 0; i < 100; i++) {
+        resized_students[i] = students[i];
+    
+    
+    }
+
+   cout << "Initial array size: 100" << endl;
+
+  
+    int* resized_sales_data = new int[200]; 
+
+   
+     for (int i = 100; i < 200; ++i) {
+        resized_students[i] = {"", 0, ' ', ""};
+
+    
+    delete[] students;
+
+    cout << "Resized array size: 200" << std::endl;
+
+    
+    cout << "First student: " << resized_students[0].name << ", " << resized_students[0].age << " years old, " 
+              << resized_students[0].gender << ", " << resized_students[0].branch << endl;
+
+    cout << "Last student: " << resized_students[199].name << ", " << resized_students[199].age << " years old, " 
+              << resized_students[199].gender << ", " << resized_students[199].branch << endl;
+
+    
+    delete[] resized_students;  
+
+    return 0;
+     }
